@@ -1,0 +1,85 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          libname hw3 ".";
+NOTE: Library HW3 assigned path=..
+4          options nodate;
+5          ods noproctitle;
+6
+7          data HW3.site3;
+8            attrib Subj label = 'Subject Number'
+9                      sfReas      label = 'Screen Failure Reason' length=$50
+10                     sfStatus    label = 'Screen Failure Status (0 = Failed)' length=$1
+11                     BioSex      label = 'Biological Sex' length=$1
+12                     VisitDate   label = 'Visit Date' length=$10
+13                     failDate    label = 'Failure Notification Date' length=$10
+14                     sbp         label = 'Systolic Blood Pressure'
+15                     dbp         label = 'Diastolic Blood Pressure'
+16                     bpUnits     label = 'Units (BP)' length=$5
+17                     pulse       label = 'Pulse'
+18                     pulseUnits  label = 'Units (Pulse)' length=$9
+19                     position    label = 'Position' length=$9
+20                     temp        label = 'Temperature' format=3.1
+21                     tempUnits   label = 'Units (Temp)' length=$1
+22                     weight      label = 'Weight'
+23                     weightUnits label = 'Units (Weight)' length=$2
+24                     pain        label = 'Pain Score';
+25           infile datalines dsd;
+26           input subj 1-3 sfReas $8-57 sfStatus $59 BioSex $62 VisitDate $63-72
+27                 failDate $73-82 sbp 83-85 dbp 86-88 bpUnits $89-93 pulse 95-97
+28                 pulseUnits $98-106 position $108-116 temp 121-123 tempUnits $124
+29                 weight 125-127 weightUnits $128-129 pain 132;
+30           list;
+31         datalines;
+38         ;
+39         run;
+NOTE: DATA HW3.SITE3
+
+NOTE: Processing inline DATALINES (6 lines)
+RULE:     ----+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8----+----9----+----0----+----1----+----2----+----3----+----4
+32        301                                                       1  F01/05/2018          11876 mm/Hg 64 beats/min SITTING      986F142lb  2
+33        302    Blood pressure too high                            0  M01/09/201801/12/201815295 mm/Hg 80 beats/min RECLINED     989F190lb  3
+34        303    Pregnant                                           0  F01/15/201801/18/201812178 mm/Hg 76 beats/min RECLINED     981F138lb  4
+35        304    Too many medications                               0  M01/20/201801/22/201814086 mm/Hg 70 beats/min STANDING     984F185lb  1
+36        305                                                       1  M01/21/2018          12674 mm/Hg 62 beats/min SITTING      983F201lb  0
+37        306    Withdrew consent                                   0  F01/25/201801/26/201813381 mm/Hg 74 beats/min SITTING      987F150lb  2
+
+NOTE: The data set HW3.SITE3 has 6 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+40
+41         proc sort data = HW3.Site3;
+42           by descending sfStatus sfReas descending visitdate descending faildate subj;
+43         run;
+NOTE: PROC SORT data=HW3.SITE3
+
+NOTE: There were 6 observations read from the data set HW3.SITE3.
+NOTE: The data set HW3.SITE3 has 6 observations and 17 variables.
+NOTE: PROC SORT statement used.
+44
+45         title "Variable-level Attributes and Sort Information: Site 3";
+46         proc contents data = HW3.Site3 varnum;
+47         run;
+NOTE: PROC CONTENTS data=HW3.SITE3
+
+48         title;
+49
+50         title "Selected Listing of Patients with a Screen Failure and Hypertension";
+51         title2 "for patients from Site 3";
+52         footnote j=left h=13pt "Hypertension (high blood pressure) begins when systolic reaches 130 or diastolic reaches 80";
+53         footnote2 j=left h=13pt "Only patients with a screen failure are included.";
+54         proc print data = HW3.Site3(where=((sfstatus='0') and (dbp>80))) label;
+55           id subj pain;
+56           var visitDate sfstatus sfReas failDate biosex sbp dbp bpunits weight weightunits;
+57         run;
+NOTE: PROC PRINT data=HW3.SITE3
+
+
+NOTE: There were 3 observations read from the data set HW3.SITE3.
+      WHERE (sfstatus='0') and (dbp>80);
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58         title;
+59         footnote;

@@ -1,0 +1,83 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          libname hw3 ".";
+NOTE: Library HW3 assigned path=..
+4
+5          options fmtsearch = (hw3);
+NOTE: Option FMTSEARCH changed to HW3.
+6          options nodate;
+7          ods noproctitle;
+8
+9          proc format library = hw3;
+10           value sbp(fuzz=0) low -< 130 = 'Acceptable'
+11                             130 - high = 'High';
+12           value dbp(fuzz=0) low -< 80 = 'Acceptable'
+13                             80 - high = 'High';
+14         run;
+NOTE: PROC FORMAT library=HW3
+
+NOTE: FORMAT sbp defined (2 ranges).
+NOTE: FORMAT dbp defined (2 ranges).
+15
+16         data hw3.site2;
+17           attrib Subj label = 'Subject Number'
+18                     sfReas      label = 'Screen Failure Reason' length=$50
+19                     sfStatus    label = 'Screen Failure Status (0 = Failed)' length=$1
+20                     BioSex      label = 'Biological Sex' length=$1
+21                     VisitDate   label = 'Visit Date' length=$10
+22                     failDate    label = 'Failure Notification Date' length=$10
+23                     sbp         label = 'Systolic Blood Pressure'
+24                     dbp         label = 'Diastolic Blood Pressure'
+25                     bpUnits     label = 'Units (BP)' length=$5
+26                     pulse       label = 'Pulse'
+27                     pulseUnits  label = 'Units (Pulse)' length=$9
+28                     position    label = 'Position' length=$9
+29                     temp        label = 'Temperature' format=3.1
+30                     tempUnits   label = 'Units (Temp)' length=$1
+31                     weight      label = 'Weight'
+32                     weightUnits label = 'Units (Weight)' length=$2
+33                     pain        label = 'Pain Score';
+34              infile datalines dsd;
+35              input subj sfReas $ sfStatus $ BioSex $ VisitDate $ failDate $
+36                 sbp dbp bpUnits $ pulse pulseUnits $ position $ temp
+37                 tempUnits $ weight weightUnits $ pain;
+38         datalines;
+47         ;
+48         run;
+NOTE: DATA HW3.SITE2
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set HW3.SITE2 has 8 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+49
+50         proc sort data = HW3.Site2;
+51           by descending sfStatus sfReas descending visitdate descending faildate subj;
+52         run;
+NOTE: PROC SORT data=HW3.SITE2
+
+NOTE: There were 8 observations read from the data set HW3.SITE2.
+NOTE: The data set HW3.SITE2 has 8 observations and 17 variables.
+NOTE: PROC SORT statement used.
+53
+54         title "Variable-level Attributes and Sort Information: Site 2";
+55         proc contents data = HW3.Site2 varnum;
+56         run;
+NOTE: PROC CONTENTS data=HW3.SITE2
+
+57         title;
+58
+59         title "Frequency Analysis of Baseline Positions and Pain Measurements by Blood Pressure Status";
+60         title2 "for Patients from Site 2";
+61         footnote j=left h=13pt "Hypertension (high blood pressure) begins when systolic reaches 130 or diastolic reaches 80";
+62         proc freq data=HW3.Site2;
+63           table position pain*dbp*sbp / norow nocol;
+64           format dbp dbp. sbp sbp.;
+65         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+66         title;
+67         footnote;
