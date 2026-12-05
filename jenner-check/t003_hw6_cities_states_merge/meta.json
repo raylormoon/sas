@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_hw6_cities_states_merge",
+  "source_file": "hw6.sas",
+  "source_blob_sha": "b628c79d7c61aae7bf84e77f7af4741e73b4c139",
+  "source_commit": "416e3208f8bf988ac87263718dd84fc9660b4c21",
+  "notes": "Cities and States tab-delimited reads, sorts and BY merge; inline mock rows; a PROC PRINT was added to show the merged result"
+}

@@ -1,0 +1,91 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          libname hw6 ".";
+NOTE: Library HW6 assigned path=..
+4          options nodate;
+5          ods noproctitle;
+6
+7          data hw6.cities;
+8            infile datalines firstobs = 2 dlm = "09"x truncover;
+9            input city : $40. citypop : comma6.;
+10           city = tranwrd(city,'/','-');
+11         datalines;
+17         ;
+18         run;
+NOTE: DATA HW6.CITIES
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set HW6.CITIES has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19
+20         data hw6.states;
+21           infile datalines firstobs = 2 dlm = "09"x truncover;
+22           input serial state $20. city:$40.;
+23         datalines;
+30         ;
+31         run;
+NOTE: DATA HW6.STATES
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set HW6.STATES has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32
+33         proc sort data = HW6.cities;
+34           by city;
+35         run;
+NOTE: PROC SORT data=HW6.CITIES
+
+NOTE: There were 4 observations read from the data set HW6.CITIES.
+NOTE: The data set HW6.CITIES has 4 observations and 2 variables.
+NOTE: PROC SORT statement used.
+36
+37         proc sort data = HW6.states;
+38           by city;
+39         run;
+NOTE: PROC SORT data=HW6.STATES
+
+NOTE: There were 5 observations read from the data set HW6.STATES.
+NOTE: The data set HW6.STATES has 5 observations and 3 variables.
+NOTE: PROC SORT statement used.
+40
+41         data hw6.xuipumscity;
+42           merge hw6.cities
+43                 HW6.states;
+44           by city;
+45         run;
+NOTE: DATA HW6.XUIPUMSCITY
+
+
+NOTE: There were 4 observations read from the data set HW6.CITIES.
+NOTE: There were 5 observations read from the data set HW6.STATES.
+NOTE: The data set HW6.XUIPUMSCITY has 5 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46
+47         proc sort data=hw6.xuipumscity
+48           out=hw6.city2;
+49           by serial;
+50         run;
+NOTE: PROC SORT data=HW6.XUIPUMSCITY
+
+NOTE: There were 5 observations read from the data set HW6.XUIPUMSCITY.
+NOTE: The data set HW6.CITY2 has 5 observations and 4 variables.
+NOTE: PROC SORT statement used.
+51
+52         proc print data=hw6.city2;
+53         run;
+NOTE: PROC PRINT data=HW6.CITY2
+
+
+NOTE: There were 5 observations read from the data set HW6.CITY2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

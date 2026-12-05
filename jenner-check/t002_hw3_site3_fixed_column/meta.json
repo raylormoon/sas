@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_hw3_site3_fixed_column",
+  "source_file": "hw3.sas",
+  "source_blob_sha": "98b9d089a01ebd2d89bfaf2a5f9a862be8414684",
+  "source_commit": "416e3208f8bf988ac87263718dd84fc9660b4c21",
+  "notes": "Site 3 fixed-column read, sort, CONTENTS and the screen-failure/hypertension listing; 6 inline mock rows in the original column positions"
+}

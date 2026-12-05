@@ -1,0 +1,10 @@
+                                                   The Jenner System                                                   1
+
+                              Obs    city              citypop    serial    state
+
+                               1     Raleigh-Durham      1200      1001     North Carolina
+                               2     Charlotte           2500      1002     North Carolina
+                               3     Asheville            450      1003     North Carolina
+                               4     Boston              4100      1004     Massachusetts
+                               5     Charlotte           2500      1005     North Carolina
+

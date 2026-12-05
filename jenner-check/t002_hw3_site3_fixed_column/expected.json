@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-05T05:15:04.223869Z",
+  "_captured_run_id": "r_977402d4c8cd48eaa19d8916dea31818",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set HW3.SITE3 has 6 observations and 17 variables.",
+    "NOTE: The data set HW3.SITE3 has 6 observations and 17 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

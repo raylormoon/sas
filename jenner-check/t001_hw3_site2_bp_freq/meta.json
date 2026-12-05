@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_hw3_site2_bp_freq",
+  "source_file": "hw3.sas",
+  "source_blob_sha": "98b9d089a01ebd2d89bfaf2a5f9a862be8414684",
+  "source_commit": "416e3208f8bf988ac87263718dd84fc9660b4c21",
+  "notes": "Site 2 clinical-trial CSV read, sort, CONTENTS and BP-status FREQ; 8 inline mock rows replace the Site 2 CSV, libname hw3 points at the working directory"
+}

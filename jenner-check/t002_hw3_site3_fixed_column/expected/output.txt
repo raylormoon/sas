@@ -1,0 +1,78 @@
+                                 Variable-level Attributes and Sort Information: Site 3                                1
+
+                         Data Set Name        HW3.SITE3              Observations          6
+                         Member Type          DATA                   Variables             17
+                         Engine               PARQUET                Indexes               0
+                         Created              12/05/2026 05:14:56    Deleted Observations  0
+                         Last Modified        12/05/2026 05:14:56    Compressed            NO
+                         Protection                                  Sorted                YES
+                         Data Set Type
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                          Filename           ././site3.parquet
+                                          Release Created    1.5.135
+                                          Host Created       LINUX
+                                          Inode Number       14867376
+                                          Access Permission  rw-r--r--
+                                          File Size (bytes)  13307
+
+
+                                               Variables in Creation Order
+
+                     #    Variable       Type    Len    Format    Label
+
+                     1    sfReas         Char     50              Screen Failure Reason
+                     2    sfStatus       Char      1              Screen Failure Status (0 = Failed)
+                     3    BioSex         Char      1              Biological Sex
+                     4    VisitDate      Char     10              Visit Date
+                     5    failDate       Char     10              Failure Notification Date
+                     6    bpUnits        Char      5              Units (BP)
+                     7    pulseUnits     Char      9              Units (Pulse)
+                     8    position       Char      9              Position
+                     9    temp           Num       8    3.1       Temperature
+                    10    tempUnits      Char      1              Units (Temp)
+                    11    weightUnits    Char      2              Units (Weight)
+                    12    subj           Num       8              Subject Number
+                    13    sbp            Num       8              Systolic Blood Pressure
+                    14    dbp            Num       8              Diastolic Blood Pressure
+                    15    pulse          Num       8              Pulse
+                    16    weight         Num       8              Weight
+                    17    pain           Num       8              Pain Score
+
+
+                                                    Sort Information
+
+            Sortedby                DESCENDING sfStatus sfReas DESCENDING VisitDate DESCENDING failDate subj
+            Validated               YES
+            Character Set           ASCII
+
+                          Selected Listing of Patients with a Screen Failure and Hypertension                          2
+                                                for patients from Site 3
+
+                                       Screen
+                                       Failure
+                                       Status                                  Failure                     Systolic
+     Subject     Pain                   (0 =                                 Notification    Biological      Blood
+      Number    Score    Visit Date    Failed)    Screen Failure Reason          Date           Sex        Pressure
+
+       302        3      01/09/2018       0       Blood pressure too high     01/12/2018         M            152
+       304        1      01/20/2018       0       Too many medications        01/22/2018         M            140
+       306        2      01/25/2018       0       Withdrew consent            01/26/2018         F            133
+
+
+
+                         Diastolic
+     Subject     Pain      Blood      Units               Units
+      Number    Score     Pressure    (BP)     Weight    (Weight)
+
+       302        3          95       mm/Hg      190        lb
+       304        1          86       mm/Hg      185        lb
+       306        2          81       mm/Hg      150        lb
+
+
+Hypertension (high blood pressure) begins when systolic reaches 130 or diastolic reaches 80
+Only patients with a screen failure are included.

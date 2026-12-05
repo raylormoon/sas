@@ -1,0 +1,293 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          libname final ".";
+NOTE: Library FINAL assigned path=..
+4          options nodate;
+5          ods noproctitle;
+6          options fmtsearch = (final);
+NOTE: Option FMTSEARCH changed to FINAL.
+7
+8          proc format library = final;
+9             value screen(fuzz=0) 0 = 'fail'
+10                                 1 = 'pass';
+11            value sbp(fuzz=0) low - 120 = 'Acceptable (120 or below)'
+12                             120 <- high = 'High';
+13            value $ sex(fuzz=0) 'F' = 'Female'
+14                              'M' = 'Male';
+15         run;
+NOTE: PROC FORMAT library=FINAL
+
+NOTE: FORMAT screen defined (2 ranges).
+NOTE: FORMAT sbp defined (2 ranges).
+NOTE: FORMAT $sex defined (2 ranges).
+16
+17         *read in data visit 3;
+18         data final.visit3;
+19           attrib    Subject label = ''
+20                     sf_reason label = 'Screen Failure Reason' length=$50
+21                     screen    label = 'Screening Flag, 0=Failure, 1=Pass'
+22                     Sex       label = '' length=$1
+23                     dov       label = 'Visit Date'
+24                     notif_date  label = 'Notification Date'
+25                     sbp         label = 'Systolic Blood Pressure'
+26                     dbp         label = 'Diastolic Blood Pressure'
+27                     bpUnits     label = 'BP Units' length=$5
+28                     pulse       label = 'Pulse'
+29                     pulseUnits  label = 'Units (Pulse)' length=$9
+30                     position    label = 'Position (Pos)' length=$9
+31                     temperature label = 'Temperature' format=5.1
+32                     tempUnits   label = 'Temperature Units' length=$1
+33                     weight      label = 'Weight'
+34                     weightUnits label = 'Weight Units' length=$2
+35                     pain        label = ''
+36                     start_trt   label = 'Starting Treatment' length=$3
+37         ;
+38              infile datalines dsd truncover;
+39              input subject sf_Reason $ screen Sex $ dov : date9.  notif_date : date9.
+40                 sbp dbp bpUnits $ pulse pulseUnits $ position $ temperature
+41                 tempUnits $ weight weightUnits $ pain start_trt $;
+42         datalines;
+51         ;
+52         run;
+NOTE: DATA FINAL.VISIT3
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set FINAL.VISIT3 has 8 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+53
+54         *read in data visit 6;
+55         data final.visit6;
+56           attrib    Subject label = ''
+57                     sf_reason label = 'Screen Failure Reason' length=$50
+58                     screen    label = 'Screening Flag, 0=Failure, 1=Pass'
+59                     Sex       label = '' length=$1
+60                     dov       label = 'Visit Date'
+61                     notif_date  label = 'Notification Date'
+62                     sbp         label = 'Systolic Blood Pressure'
+63                     dbp         label = 'Diastolic Blood Pressure'
+64                     bpUnits     label = 'BP Units' length=$5
+65                     pulse       label = 'Pulse'
+66                     pulseUnits  label = 'Units (Pulse)' length=$9
+67                     position    label = 'Position (Pos)' length=$9
+68                     temperature label = 'Temperature' format=5.1
+69                     tempUnits   label = 'Temperature Units' length=$1
+70                     weight      label = 'Weight'
+71                     weightUnits label = 'Weight Units' length=$2
+72                     pain        label = ''
+73                     start_trt   label = 'Starting Treatment' length=$3
+74         ;
+75              infile datalines dsd truncover;
+76              input subject sf_Reason $ screen Sex $ dov : date9.  notif_date : date9.
+77                 sbp dbp bpUnits $ pulse pulseUnits $ position $ temperature
+78                 tempUnits $ weight weightUnits $ pain start_trt $;
+79         datalines;
+88         ;
+89         run;
+NOTE: DATA FINAL.VISIT6
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set FINAL.VISIT6 has 8 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         *read in data visit 9;
+92         data final.visit9;
+93           attrib    Subject label = ''
+94                     sf_reason label = 'Screen Failure Reason' length=$50
+95                     screen    label = 'Screening Flag, 0=Failure, 1=Pass'
+96                     Sex       label = '' length=$1
+97                     dov       label = 'Visit Date'
+98                     notif_date  label = 'Notification Date'
+99                     sbp         label = 'Systolic Blood Pressure'
+100                    dbp         label = 'Diastolic Blood Pressure'
+101                    bpUnits     label = 'BP Units' length=$5
+102                    pulse       label = 'Pulse'
+103                    pulseUnits  label = 'Units (Pulse)' length=$9
+104                    position    label = 'Position (Pos)' length=$9
+105                    temperature label = 'Temperature' format=5.1
+106                    tempUnits   label = 'Temperature Units' length=$1
+107                    weight      label = 'Weight'
+108                    weightUnits label = 'Weight Units' length=$2
+109                    pain        label = ''
+110                    start_trt   label = 'Starting Treatment' length=$3
+111        ;
+112             infile datalines dsd truncover;
+113             input subject sf_Reason $ screen Sex $ dov : date9.  notif_date : date9.
+114                sbp dbp bpUnits $ pulse pulseUnits $ position $ temperature
+115                tempUnits $ weight weightUnits $ pain start_trt $;
+116        datalines;
+125        ;
+126        run;
+NOTE: DATA FINAL.VISIT9
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set FINAL.VISIT9 has 8 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+127
+128        *read in data visit 12;
+129        data final.visit12;
+130          attrib    Subject label = ''
+131                    sf_reason label = 'Screen Failure Reason' length=$50
+132                    screen    label = 'Screening Flag, 0=Failure, 1=Pass'
+133                    Sex       label = '' length=$1
+134                    dov       label = 'Visit Date'
+135                    notif_date  label = 'Notification Date'
+136                    sbp         label = 'Systolic Blood Pressure'
+137                    dbp         label = 'Diastolic Blood Pressure'
+138                    bpUnits     label = 'BP Units' length=$5
+139                    pulse       label = 'Pulse'
+140                    pulseUnits  label = 'Units (Pulse)' length=$9
+141                    position    label = 'Position (Pos)' length=$9
+142                    temperature label = 'Temperature' format=5.1
+143                    tempUnits   label = 'Temperature Units' length=$1
+144                    weight      label = 'Weight'
+145                    weightUnits label = 'Weight Units' length=$2
+146                    pain        label = ''
+147                    start_trt   label = 'Starting Treatment' length=$3
+148        ;
+149             infile datalines dsd truncover;
+150             input subject sf_Reason $ screen Sex $ dov : date9.  notif_date : date9.
+151                sbp dbp bpUnits $ pulse pulseUnits $ position $ temperature
+152                tempUnits $ weight weightUnits $ pain start_trt $;
+153        datalines;
+162        ;
+163        run;
+NOTE: DATA FINAL.VISIT12
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set FINAL.VISIT12 has 8 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+164
+165        *read in data visit baseline;
+166        data final.visit1;
+167          attrib    Subject label = ''
+168                    sf_reason label = 'Screen Failure Reason' length=$50
+169                    screen    label = 'Screening Flag, 0=Failure, 1=Pass'
+170                    Sex       label = '' length=$1
+171                    dov       label = 'Visit Date'
+172                    notif_date  label = 'Notification Date'
+173                    sbp         label = 'Systolic Blood Pressure'
+174                    dbp         label = 'Diastolic Blood Pressure'
+175                    bpUnits     label = 'BP Units' length=$5
+176                    pulse       label = 'Pulse'
+177                    pulseUnits  label = 'Units (Pulse)' length=$9
+178                    position    label = 'Position (Pos)' length=$9
+179                    temperature label = 'Temperature' format=5.1
+180                    tempUnits   label = 'Temperature Units' length=$1
+181                    weight      label = 'Weight'
+182                    weightUnits label = 'Weight Units' length=$2
+183                    pain        label = ''
+184                    ;
+185             infile datalines dsd truncover;
+186             input subject sf_Reason $ screen Sex $ dov : date9.  notif_date : date9.
+187                sbp dbp bpUnits $ pulse pulseUnits $ position $ temperature
+188                tempUnits $ weight weightUnits $ pain;
+189        datalines;
+198        ;
+199        run;
+NOTE: DATA FINAL.VISIT1
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set FINAL.VISIT1 has 8 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+200
+201        title "Sex Versus Pain Level Split on Screen Failure Versus Pass, Site 1 Baseline";
+202        proc freq data=final.visit1;
+203              table screen*sex*pain/nocol;
+204              format Sex $sex. screen screen.;
+205        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+206        title;
+207
+208        title "Diastolic Blood Pressure and Pulse Summary Statistics at Baseline Visit in Site 1";
+209        proc means data = final.visit1 nolabels maxdec = 1 n mean std min max;
+210          class sex sbp;
+211          var dbp pulse;
+212          format sex $sex. sbp sbp.;
+213        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+214        title;
+215
+216        data final.visits;
+217          attrib dov format = mmddyy10.
+218                 notif_date format = mmddyy10.;
+219          set final.visit1(in = inone)
+220              final.visit3(in = inthree)
+221              final.visit6(in = insix)
+222              final.visit9(in = innine)
+223              final.visit12(in = intwelve);
+224              if position in ('RECUMBANT' , 'RECLINED') then position = 'RECUMBENT';
+225              else if position = "SITTING" then position = "SEATED";
+226              if tempUnits = "C" then do;
+227                  temperature=(1.8*temperature)+32;
+228                  tempUnits="F";
+229              end;
+230              if weightUnits ="kg" then do;
+231                  weight=2.20462*weight;
+232                  weightUnits="lb";
+233              end;
+234              if inone = 1 then do;
+235                    Visit = "Baseline Visit";
+236                    VisitNum='0';
+237                    VisitMonth="Baseline";
+238                    end;
+239                    if inthree = 1 then do;
+240                       Visit = '3 Month Visit';
+241                       VisitNum='1';
+242                       VisitMonth='3 Month';
+243                       end;
+244                       if insix = 1 then do;
+245                          Visit = '6 Month Visit';
+246                          VisitNum='2';
+247                          VisitMonth='6 Month';
+248                          end;
+249                          if innine = 1 then do;
+250                             Visit = '9 Month Visit';
+251                             VisitNum='3';
+252                             VisitMonth='9 Month';
+253                             end;
+254                             if intwelve = 1 then do;
+255                               Visit = '12 Month Visit';
+256                               VisitNum='4';
+257                               VisitMonth='12 Month';
+258                               end;
+259
+260        run;
+NOTE: DATA FINAL.VISITS
+
+
+NOTE: There were 8 observations read from the data set FINAL.VISIT1.
+NOTE: There were 8 observations read from the data set FINAL.VISIT3.
+NOTE: There were 8 observations read from the data set FINAL.VISIT6.
+NOTE: There were 8 observations read from the data set FINAL.VISIT9.
+NOTE: There were 8 observations read from the data set FINAL.VISIT12.
+NOTE: The data set FINAL.VISITS has 40 observations and 21 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+261
+262        title "Systolic Blood Pressure Quartiles, Site 1";
+263        proc means data = final.visits q1 q3;
+264          var sbp;
+265          class VisitMonth;
+266        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+267        title;

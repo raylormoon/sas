@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_final_visits_summary",
+  "source_file": "final.sas",
+  "source_blob_sha": "9491a160e8d92539f02594bb82dcce14bb41a1a3",
+  "source_commit": "416e3208f8bf988ac87263718dd84fc9660b4c21",
+  "notes": "Visit reads, screening FREQ, MEANS by sex and SBP band, combined visits data step and SBP quartiles; mock rows replace the five Site 1 visit files; the graphs, lab and report sections are not included"
+}
